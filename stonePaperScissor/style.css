@@ -1,0 +1,54 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+button{
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background-color: rgb(63, 103, 190);
+}
+#heading{
+    text-align: center;
+    padding: 20px;
+    background-color: rgb(11, 11, 62);
+    color: aliceblue;
+}
+#main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#newgame{
+    padding: 20px;
+}
+.choose{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap:wrap ;
+    gap:5vh;
+    padding: 10px;
+}
+
+img{
+    height: 20vh;
+    
+}
+.score{
+   padding: 12px;
+}
+.tabe{
+    padding: 5px;
+}
+#winmsg{
+    padding: 20px;
+}
+.winner{
+    font-size: x-large;
+    border-radius: 20px;
+    padding:10px;
+    color: aliceblue;
+    background-color: rgb(63, 103, 190);
+}

@@ -1,0 +1,68 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+.main{
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin: 5vh;
+    padding: 10px;
+}
+.Calci{
+  height:79vh;
+  width: 40vh;
+  align-items: center;
+  border: 10px solid orangered;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(206, 209, 213);
+
+}
+.display{
+border-radius: 5px solid black;
+height: 20vh;
+margin: 10px;
+width:30vh;
+background-color: antiquewhite;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+align-items: flex-end;
+padding: 20px;
+}
+#operand{
+  font-size: larger;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: bold;
+}
+#answer{
+  font-size: large;
+}
+.boxes{
+  height:45vh;
+}
+.container{
+  height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap:10px
+}
+.key{
+  height:7vh;
+  width:7vh;
+  border: none;
+  border-radius: 20px;
+  font-size: large;
+}
+.operation{
+  background-color: rgb(170, 169, 169);
+}
+#equal{
+  background-color: rgb(237, 96, 8);
+  color: aliceblue;
+}

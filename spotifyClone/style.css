@@ -1,0 +1,108 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    text-decoration: none;
+    color: aliceblue;
+}
+body{
+    background-color: black;
+    color:aliceblue;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.header{
+padding-top: 10px;
+padding-bottom: 10px;
+padding-left: 30px;
+padding-right: 20px;
+display: flex;
+gap:40px;
+justify-content: space-between;
+}
+input{
+    border: 2px solid white;
+    border-radius:25px;
+    color:rgb(178, 174, 174);
+    background-color: rgb(44, 45, 45);
+    width:450px;
+    height: 40px;
+    font-size: large;
+}
+.headerleft,.headerright{
+    display: flex;
+    align-items: center;
+    gap:30px
+}
+#otherheader{
+    display: flex;
+    align-self:right;
+    gap:20px;
+}
+.reachUs{
+    display: flex;
+    align-items: center;
+    gap:20px;
+}
+.headerlink{
+    color:rgb(178, 174, 174);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+}
+#login{
+    padding: 15px 30px 15px 30px;
+    background-color: rgb(247, 246, 245);
+    border-radius: 25px;
+    color:black;
+}
+.main{
+    padding-left:15px;
+}
+.leftpart{
+    width:25vw;
+    background-color: rgb(28, 30, 30);
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+    gap:50px;
+    border-radius: 10px;;
+}
+.rightpart{
+    
+}
+#createplaylist{
+    background-color: rgb(44, 45, 45);
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    padding: 10px;
+    width:22vw;
+    align-self: center;
+    border-radius: 10px;;
+}
+.create{
+    font-size: 15px;
+    font-weight: bold;
+    background-color: aliceblue;
+    color: black;
+    align-self: flex-start;
+    border-radius: 25px;
+    padding: 3px 10px 5px 10px;
+    margin-top: 10px;
+}
+.safetypart{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    padding-left: 10px;;
+}
+.concern{
+    font-size: small;
+}
+.language{
+    border: 1px solid;
+    border-radius: 25px;
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+    align-self: flex-start;
+}

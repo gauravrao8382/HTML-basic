@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>School Dashboard - ClassMark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #f4f8ff;
+      color: #333;
+    }
+
+    .header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .school-details {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .school-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid white;
+      background-color: white;
+    }
+
+    .school-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .school-info {
+      font-size: 14px;
+    }
+
+    .school-info div {
+      margin-bottom: 4px;
+    }
+
+    .content {
+      padding: 30px 20px;
+    }
+
+    .class-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .class-card {
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .class-card:hover {
+      transform: scale(1.03);
+      border-color: #007bff;
+    }
+
+    .class-title {
+      color: #007bff;
+    }
+
+    @media (max-width: 600px) {
+      .school-details {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .school-info {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">📘 ClassMark</div>
+    <div class="school-details">
+      <div class="school-photo">
+        <img src="https://via.placeholder.com/100x100.png?text=School" alt="School Logo" />
+      </div>
+      <div class="school-info">
+        <div><strong>School Name:</strong> Sunshine Public School</div>
+        <div><strong>Address:</strong> 123 Main Street, Jaipur</div>
+        <div><strong>School Code:</strong> SPS12345</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <p>This is your school dashboard. You can manage teachers, students, and attendance from here.</p>
+    <br>
+    <h2>📚 All Classes</h2>
+    <div class="class-list">
+      <!-- Loop through class cards -->
+      <div class="class-card"><div class="class-title">Class 1</div></div>
+      <div class="class-card"><div class="class-title">Class 2</div></div>
+      <div class="class-card"><div class="class-title">Class 3</div></div>
+      <div class="class-card"><div class="class-title">Class 4</div></div>
+      <div class="class-card"><div class="class-title">Class 5</div></div>
+      <div class="class-card"><div class="class-title">Class 6</div></div>
+      <div class="class-card"><div class="class-title">Class 7</div></div>
+      <div class="class-card"><div class="class-title">Class 8</div></div>
+      <div class="class-card"><div class="class-title">Class 9</div></div>
+      <div class="class-card"><div class="class-title">Class 10</div></div>
+      <div class="class-card"><div class="class-title">Class 11</div></div>
+      <div class="class-card"><div class="class-title">Class 12</div></div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+header{
+    text-indent: 10px;
+    background-color: rgb(9, 9, 67);
+    padding: 18px;
+    position: sticky;
+    top: 0px;
+}
+#companyname{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: aliceblue;
+    padding: 40px;
+    font-size: 30px;
+}
+#hdiscription{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    border: solid rgb(13, 13, 84);
+    border-radius: 35px;
+    background-color: rgb(241, 221, 206);
+    padding: 6px;
+    margin: 10px;
+}
+.list{
+    padding: 15px;
+    color: aliceblue;
+}
+#talk{
+    color: aliceblue;
+    padding: 8px;
+    border: solid rgb(38, 102, 199);
+    border-radius: 7px;
+    background-color: rgb(38,102,199);
+    margin: 10px;
+}
+a{
+    text-decoration: none;
+    color: aliceblue;
+}
+main{
+    text-indent: 60px;
+    background: linear-gradient(to right bottom,rgb(5, 5, 79),rgb(63, 16, 92));
+    height: 400px;
+}
+.MainText{
+    font-size: 65px;
+    font-weight: 750;
+    color: aliceblue;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 1px;
+}
+#risk{
+    font-size: 65px;
+    font-weight: 750;
+    background: linear-gradient(to right ,red,blue);
+    color: transparent;
+    background-clip: text;
+    -webkit-text-fill-color: text;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 1px;
+}

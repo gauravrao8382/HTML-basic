@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - ClassMark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #f4f8ff;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 500px;
+      background: white;
+      margin: 60px auto;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      margin: 15px 0;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background-color: #007bff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .institution { background-color: #007bff; }
+    .teacher     { background-color: #28a745; }
+    .student     { background-color: #ffc107; color: #333; }
+
+    .student:hover  { background-color: #e0a800; }
+    .teacher:hover  { background-color: #1e7e34; }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login As</h2>
+    
+    <a href="register-institution.html" class="btn institution">Login as Institution</a>
+    <a href="register-teacher.html" class="btn teacher">Login as Teacher</a>
+    <a href="register-student.html" class="btn student">Login as Student</a>
+  </div>
+</body>
+</html>

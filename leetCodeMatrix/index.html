@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container{
+            width:100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom right, rgb(0, 145, 255), rgb(153, 0, 255));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box{
+            padding: 10px;
+            max-height:80vh;
+            max-width:70vw;
+            color: white;
+            background-color: rgb(77, 77, 77);
+            box-shadow: 2px 2px 6px rgb(14, 13, 13);
+            border:none;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            overflow: auto;
+        }
+        .box::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .box {
+            -ms-overflow-style: none;  
+            scrollbar-width: none;     
+        }
+        h2{
+            color: white;
+            text-shadow: 2px 2px 1px black;
+            
+        }
+        input{
+            border: none;
+            border-radius: 5px;
+            height: 20px;
+            padding: 5px;
+        }
+        .input{
+            display: flex;
+            flex-wrap: wrap;
+            gap:10px;
+        }
+        .btn{
+            border: none;
+            border-radius: 5px;
+            padding: 3px;
+        
+        }
+        .btn:hover{
+            color: white;
+            background-color: black;
+        }
+        .circle{
+            height: 120px;
+            width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: conic-gradient(#299f5d var(--progress-degree, 40%),#283a2e 0%);
+            border-radius: 50%;
+            border: 4px solid #299f5d;
+            position: relative;
+            font-weight: 700;
+        }
+        .attemptQ{
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            
+        }
+        .totalSolved,.acceptance,.ranking,.reset{
+            align-self: flex-start;
+            margin-left: 20px;
+        }
+        .reset{
+            padding-left: 4%;
+            padding-right: 4%;
+            padding-top:1%;
+            padding-bottom: 1%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h2>LeetCode Matrix</h2>
+            <div class="input">
+                <label for="username">Enter user name: </label>
+                <input type="text" id="username">
+                <button class="btn">Search</button>
+            </div>
+            <div class="attemptQ">
+                <div class="easy circle">
+                    <span id="easy">
+                        Easy
+                    </span>
+                </div>
+                <div class="medium circle">
+                    <span id="medium">
+                        Medium
+                    </span>
+                </div>
+                <div class="hard circle">
+                    <span id="hard">
+                        Hard
+                    </span>
+                </div>
+            </div>
+            <div class="totalSolved">
+                TotalSolved
+            </div>
+            <div class="acceptance">
+                Acceptance Rate
+            </div>
+            <div class="ranking">
+                Ranking
+            </div>
+            <button class="btn reset">
+                Reset
+            </button>
+        </div>
+    </div>
+    <script>
+        const easyone=document.createElement("div");
+        easyone.setAttribute("class","e");
+        easy.append(easyone);
+        let e=document.querySelector(".e"); 
+        const mediumone=document.createElement("div");
+        mediumone.setAttribute("class","m");
+        medium.append(mediumone);
+        let m=document.querySelector(".m"); 
+        const hardone=document.createElement("div");
+        hardone.setAttribute("class","h");
+        hard.append(hardone);
+        let h=document.querySelector(".h"); 
+        
+    const usernameInput=document.querySelector("#username")
+       let btn=document.querySelector(".btn");
+        checkUserName=(username)=>{
+            if(username.trim()===""){
+                alert("Enter username");
+                return false;
+            };
+            const regex=/^[a-zA-Z0-9_-]{1,15}$/;
+            const isMatching=regex.test(username);
+            if(!isMatching){
+                alert("Invalid Username");
+            }
+            return isMatching;
+        }
+        async function FetchUserDetails(username){
+            btn.innerText="Searching..";
+            btn.disabled=true;
+            const url=`https://leetcode-stats-api.herokuapp.com/${username}`;
+            try{
+                const response=await fetch(url);
+                if(!response.ok){
+                    throw new Error("Unable to fetch the User Details")
+                }
+                const data=await response.json();
+                e.innerText=`${data.easySolved}/${data.totalEasy}`;
+                m.innerText=`${data.mediumSolved}/${data.totalMedium}`;
+                h.innerText=`${data.hardSolved}/${data.totalHard}`;
+                console.log(data);
+               
+            }
+            catch(error){
+
+            }
+        }
+     btn.addEventListener("click",()=>{
+            const username=usernameInput.value;
+            if(checkUserName(username)){
+                FetchUserDetails(username);
+
+            }
+
+       })
+    </script>
+</body>
+</html>

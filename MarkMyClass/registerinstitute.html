@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Institution - ClassMark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #f4f8ff;
+      color: #333;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      background: white;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #007bff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-secondary {
+      background-color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register Your Institution</h2>
+    <form id="registerForm" enctype="multipart/form-data">
+      <label for="type">Institution Type</label>
+      <select id="type" required>
+        <option value="">Select Type</option>
+        <option value="school">School</option>
+        <option value="college">College</option>
+      </select>
+
+      <label for="name">Institution Name</label>
+      <input type="text" id="name" placeholder="Enter institution name" required />
+
+      <label for="email">Official Email</label>
+      <input type="email" id="email" placeholder="Enter email address" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter 10-digit number" required />
+
+      <label for="address">Address</label>
+      <input type="text" id="address" placeholder="Enter address" required />
+
+      <label for="pincode">Pincode</label>
+      <input type="number" id="pincode" placeholder="Enter pincode" required />
+
+      <label for="image">Institute Image</label>
+      <input type="file" id="image" accept="image/*" required />
+
+      <div id="recaptcha-container"></div>
+
+      <button type="button" class="btn-primary btn-secondary" id="sendOtp">Send OTPs</button>
+
+      <div id="otpSection" style="display: none;">
+        <label for="emailOtp">Email OTP</label>
+        <input type="text" id="emailOtp" placeholder="Enter Email OTP" required />
+
+        <label for="phoneOtp">Phone OTP</label>
+        <input type="text" id="phoneOtp" placeholder="Enter Phone OTP" required />
+      </div>
+
+      <button type="submit" class="btn-primary">Register</button>
+    </form>
+
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "your-app.firebaseapp.com",
+      projectId: "your-app-id",
+      storageBucket: "your-app.appspot.com",
+      messagingSenderId: "XXXXXX",
+      appId: "XXXXXX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    let confirmationResult;
+
+    const sendOtpBtn = document.getElementById('sendOtp');
+    sendOtpBtn.addEventListener('click', async () => {
+      const phone = "+91" + document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+
+      // Setup reCAPTCHA
+      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+        size: 'invisible',
+        callback: () => {}
+      });
+
+      try {
+        // Send Phone OTP
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+        alert("📲 Phone OTP Sent!");
+
+        // Send Email OTP (via backend - this will work once backend is added)
+        await fetch('http://localhost:5000/api/send-email-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        alert("📧 Email OTP Sent!");
+        document.getElementById('otpSection').style.display = "block";
+      } catch (err) {
+        alert("❌ OTP Error: " + err.message);
+      }
+    });
+
+    // Form Submit (just logs for now, backend will handle later)
+    const form = document.getElementById('registerForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const phoneOtp = document.getElementById('phoneOtp').value;
+      const emailOtp = document.getElementById('emailOtp').value;
+
+      try {
+        // Verify phone OTP
+        await confirmationResult.confirm(phoneOtp);
+        alert("✅ Phone OTP Verified");
+
+        // Verify email OTP (with backend later)
+        const res = await fetch('http://localhost:5000/api/verify-email-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            otp: emailOtp
+          })
+        });
+
+        const result = await res.json();
+        if (!result.success) {
+          alert("❌ Invalid Email OTP");
+          return;
+        }
+
+        alert("✅ Email OTP Verified");
+
+        // 👉 Final step: call register API (to be added in backend)
+        alert("🎉 All verified. You can now send data to backend.");
+
+      } catch (err) {
+        alert("OTP verification failed: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
